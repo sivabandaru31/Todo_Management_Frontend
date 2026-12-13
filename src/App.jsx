@@ -1,18 +1,27 @@
-import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
 import './App.css'
 import ListTodoComponent from './Components/ListTodoComponent'
 import HeaderComponent from './Components/HeaderComponent'
 import FooterComponent from './Components/FooterComponent'
 
+import { BrowserRouter, Routes,Route } from 'react-router-dom'
+
 function App() {
   return (
     <>
-    <HeaderComponent/>
-    <ListTodoComponent/>
-    <FooterComponent/>
+       <BrowserRouter>
+         <HeaderComponent/>
+         <Routes>
+
+          {/* //http://localhost:8080 */}
+          <Route  path='/' element = {<ListTodoComponent />}></Route>
+          {/* //http://localhost:8080/todos */}
+          <Route path='/todos' element={<ListTodoComponent/>} ></Route>
+
+
+         </Routes>
+         {/* <ListTodoComponent/> */}
+         <FooterComponent/>
+       </BrowserRouter>
     </>
   )
 }

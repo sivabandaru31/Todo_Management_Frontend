@@ -4,7 +4,7 @@ const FooterComponent =()=>{
     return(
         <div>
             <footer className='footer'>
-            <p calssName='text-center' >Copyrights reserved at 2026 by sivakrishna</p>
+            <p className='text-center' >Copyrights reserved at 2026 by sivakrishna</p>
             </footer>
         </div>
     )
