@@ -1,6 +1,6 @@
-import React from 'react'
+import react from 'react'
 import {useState,useEffect} from 'react'
-import { getAllTodos } from '../services/TodoService'
+import { getAllTodos } from '../Services/TodoService'
 
 import { useNavigate } from 'react-router-dom'
 

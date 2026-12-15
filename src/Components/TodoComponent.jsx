@@ -1,23 +1,36 @@
 import {useState} from 'react'
+ import { saveTodo } from '../Services/TodoService'
+ import {useNavigate} from 'react-router-dom'
 
 const TodoComponent=()=>{
 
    const[title,setTitle]= useState('')
    const[description,setDescription] =useState('')
    const[completed,setCompleted]= useState(false)
+   const navigate=useNavigate()
 
-   function  saveTodo(e){
+   function  saveOrUpdateTodo(e){
     e.preventDefault()
     const todo={title,description,completed}
-    console.log(todo)
-   }
+    console.log(todo);
+
+
+     saveTodo(todo)
+     .then((response) =>{
+        console.log(response.data);
+        navigate('/todos')
+     }).catch((error) =>{
+     console.error(error);
+   })
+ }
+
     return(
         <div className='container'>
             <div className='row'>
                 <div className='card col-md-6 offset-md-3'> 
                     <h2 className='text-center'>Add todo</h2>
                     <div className='card-body'>
-                        <form onSubmit={saveTodo}>
+                        <form onSubmit={saveOrUpdateTodo}>
                             <div className='form-group mb-2'>
                                 <label className='form-label text-start d-block'>Todo Title:</label>
                                 <input
