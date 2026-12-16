@@ -1,5 +1,5 @@
 import {useState} from 'react'
- import { saveTodo } from '../Services/TodoService'
+ import { getTodo, saveTodo } from '../Services/TodoService'
  import {useNavigate,useParams} from 'react-router-dom'
 
 const TodoComponent=()=>{
@@ -32,6 +32,21 @@ const TodoComponent=()=>{
         return <h2 className='text-center'>Add todo</h2>
     }
  }
+
+   useEffect(()=>{
+    if(id){
+        getTodo(id).then((response)=>{
+            console.log(response.data)
+
+            setTitle(response.data.title)
+            setDescription(response.data.description)
+            setCompleted(response.data.completed)
+        }).catch((error)=>{
+            console.error(error)
+        })
+    }
+
+   },[id])
 
     return(
         <div className='container'>
