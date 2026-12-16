@@ -51,7 +51,7 @@ const ListTodoComponent =()  =>{
 
     function updateTodo(id){
       console.log(id)
-      navigate(`/update-tod/${id }`)
+      navigate(`/update-todo/${id}`)
     }
 
   return (

@@ -1,5 +1,5 @@
-import {useState} from 'react'
- import { getTodo, saveTodo } from '../Services/TodoService'
+import {useState,useEffect} from 'react'
+ import { getTodo, saveTodo,updateTodo } from '../Services/TodoService'
  import {useNavigate,useParams} from 'react-router-dom'
 
 const TodoComponent=()=>{
@@ -15,14 +15,26 @@ const TodoComponent=()=>{
     const todo={title,description,completed}
     console.log(todo);
 
-
-     saveTodo(todo)
+    if(id){
+        updateTodo(id,todo).then((response)=>{
+            console.log(response.data)
+            navigate('/todos')
+        }).catch((error)=>{
+            console.error(error)
+        })
+    }else{
+        saveTodo(todo)
      .then((response) =>{
         console.log(response.data);
         navigate('/todos')
      }).catch((error) =>{
      console.error(error);
    })
+
+    }
+
+
+     
  }
 
  function pageTitle(){

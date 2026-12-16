@@ -23,7 +23,7 @@ function App() {
           <Route path='/add-todo' element={<TodoComponent/>}></Route>
 
 
-          <Route path='update-todo/:id' element={<TodoComponent/>}></Route>
+          <Route path='/update-todo/:id' element={<TodoComponent/>}></Route>
 
 
 
