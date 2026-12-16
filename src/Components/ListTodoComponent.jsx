@@ -1,6 +1,6 @@
 import react from 'react'
 import {useState,useEffect} from 'react'
-import { getAllTodos,deleteTodo } from '../Services/TodoService'
+import { getAllTodos,deleteTodo,completeTodo ,incompleteTodo} from '../Services/TodoService'
 
 import { useNavigate } from 'react-router-dom'
 
@@ -62,6 +62,21 @@ const ListTodoComponent =()  =>{
      })
 
     }
+    function markcompleteTodo(id){
+      completeTodo(id).then((response)=>{
+        listTodos()
+      }).catch(error =>{
+        console.log(error)
+      })
+    }
+
+    function markinCompleteTodo(id){
+      incompleteTodo(id).then((response)=>{
+        listTodos()
+      }).catch(error =>{
+        console.log(error)
+      })
+    }
 
   return (
     <div className='container'>
@@ -90,6 +105,8 @@ const ListTodoComponent =()  =>{
                   <td>
                     <button className='btn btn-info' onClick={()=> updateTodo(todo.id)}>Update</button>
                     <button className='btn btn-danger ' onClick={()=> removeTodo(todo.id)} style={{marginLeft:'10px'}}>Delete</button>
+                    <button className='btn btn-success' onClick={()=> markcompleteTodo(todo.id)} style={{marginLeft:'10px'}}> Complete </button>
+                    <button className='btn btn-info' onClick={()=> markinCompleteTodo(todo.id)} style={{marginLeft:'10px'}}> Incomplete </button>
                   </td>
                 </tr>
                 
